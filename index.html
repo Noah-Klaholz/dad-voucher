@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voucher Page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="card">
+        <h2>💻 IT Hilfe Gutschein</h2>
+        <p>Empfänger: Papa</p>
+        <p>Service: WLAN / Computer Hilfe</p>
+
+        <div id="content"></div>
+
+        <form action="https://formspree.io/f/xlgjrjbv" method="POST">
+            <label>
+                Email:
+                <input type="email" name="email">
+            </label>
+            <br>
+            <label>
+                Bitte beschreibe das Problem:
+                <textarea name="message"></textarea>
+            </label>
+            <button id="redeemBtn" type="submit">Einlösen</button>
+        </form>
+        <button id="clearBtn" style="margin-top: 10px; background-color: #dc3545;">Debug: Clear Storage</button>
+    </div>
+</body>
+
+<script>
+    function checkRedemptionStatus() {
+        const redeemedAt = localStorage.getItem('redeemedAt');
+        if (redeemedAt) {
+            document.getElementById('content').innerHTML = '<p>Dieser Gutschein wurde bereits eingelöst am ' + new Date(parseInt(redeemedAt)).toLocaleString() + '.</p>';
+            document.getElementById('redeemBtn').disabled = true;
+        }
+    }
+
+    // Check on initial load
+    checkRedemptionStatus();
+
+    // Check when navigating back with back button (handles bfcache)
+    window.addEventListener('pageshow', function (event) {
+        checkRedemptionStatus();
+    });
+
+    // Listen to form submit instead of button click
+    document.querySelector('form').addEventListener('submit', function (e) {
+        // Save to localStorage when form is submitted
+        localStorage.setItem('redeemedAt', Date.now().toString());
+        // The form will continue to submit to Formspree after this
+    });
+
+    // Debug button to clear localStorage
+    document.getElementById('clearBtn').addEventListener('click', function () {
+        localStorage.removeItem('redeemedAt');
+        location.reload();
+    });
+</script>
+</html>

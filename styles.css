@@ -1,0 +1,67 @@
+body {
+    background: radial-gradient(circle at top, #020617, #000);
+    color: #e5e7eb;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background: #020617;
+    padding: 2rem;
+    border-radius: 14px;
+    width: 340px;
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.25);
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 0.5rem;
+}
+
+textarea {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.6rem;
+    border-radius: 8px;
+    border: none;
+    resize: none;
+    font-family: monospace;
+}
+
+button {
+    margin-top: 1rem;
+    padding: 0.7rem;
+    width: 100%;
+    background: #22d3ee;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.status {
+    margin-top: 0.8rem;
+}
+
+.redeemed {
+    color: #f87171;
+}
+
+.available {
+    color: #4ade80;
+}
+
+.debug {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    opacity: 0.6;
+    cursor: pointer;
+}
